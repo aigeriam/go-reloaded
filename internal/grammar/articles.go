@@ -1,18 +1,38 @@
 package grammar
 
 import (
-	"regexp"
 	"strings"
+	"unicode"
 )
 
-var articlePattern = regexp.MustCompile(`(?i)\b(a|an)\s+([a-z])`)
+func needsAn(word string) bool {
+	runes := []rune(word)
+	for _, r := range runes {
+		if unicode.IsLetter(r) {
+			lr := unicode.ToLower(r)
+			return lr == 'a' || lr == 'e' || lr == 'i' || lr == 'o' || lr == 'u' || lr == 'h'
+		}
+	}
+	return false
+}
 
-func FixArticles(text string) string {
-	return articlePattern.ReplaceAllStringFunc(text, func(match string) string {
-		parts := strings.Fields(match)
-		article := "a"
-		if strings.Contains("aeiou", strings.ToLower(parts[1][:1])) { article = "an" }
-		if parts[0] == strings.ToUpper(parts[0]) { article = strings.ToUpper(article) }
-		return article + " " + parts[1]
-	})
+func FixArtricles(text string) string {
+	words:=strings.Split(text, " ")
+	for i:=0; i<len(words)-1; i++{
+		w:=words[i]
+		if w!="a" && w!="A"{
+			continue
+	}
+	if needsAn(words[i+1]){
+		if w=="A"{
+			words[i]="An"
+		}else{
+			words[i]="an"
+		}
+	}
+	return strings.Join(words, " ")
+
+
+
+}
 }

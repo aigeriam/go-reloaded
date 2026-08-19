@@ -1,13 +1,21 @@
+
 package numbers
 
-import (
-	"regexp"
-	"strings"
-)
+import "strconv"
 
-var numberWords = map[string]string{"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10"}
-var numberWordPattern = regexp.MustCompile(`(?i)\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b`)
+func HexToDecimal(hex string) (string, error) {
+	n, err := strconv.ParseInt(hex, 16, 64)
+	if err != nil {
+		return "", err
+	}
+	return strconv.FormatInt(n, 10), nil
+}
 
-func Convert(text string) string {
-	return numberWordPattern.ReplaceAllStringFunc(text, func(word string) string { return numberWords[strings.ToLower(word)] })
+
+func BinToDecimal(bin string) (string, error) {
+	n, err := strconv.ParseInt(bin, 2, 64)
+	if err != nil {
+		return "", err
+	}
+	return strconv.FormatInt(n, 10), nil
 }

@@ -1,12 +1,13 @@
+
 package quotes
 
-func NormalizeSingleQuotes(text string) string {
-	result := make([]rune, 0, len(text))
-	open := true
-	for _, character := range text {
-		if character != '\'' { result = append(result, character); continue }
-		if open { result = append(result, '\u2018') } else { result = append(result, '\u2019') }
-		open = !open
+import "strings"
+
+
+func FixQuotes(text string) string {
+	parts := strings.Split(text, "'")
+	for i := 1; i < len(parts); i += 2 {
+		parts[i] = strings.TrimSpace(parts[i])
 	}
-	return string(result)
+	return strings.Join(parts, "'")
 }
