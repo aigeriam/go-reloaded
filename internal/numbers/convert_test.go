@@ -1,5 +1,7 @@
 package numbers
 
+import "testing"
+
 
 func TestHexToDecimal (t *testing.T) {
 	// cases is a slice (not an array) of anonymous structs.
